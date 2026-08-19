@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtmoSync — Cold Chain Control Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/atmosync.css') }}">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div>
+      <div class="wordmark">Atmo<span>Sync</span></div>
+      <div class="tagline">Cold chain arbitrage &middot; Mumbai corridor &middot; Avocado</div>
+    </div>
+    <div class="readouts">
+      <div>
+        <div class="readout-label">Readings</div>
+        <div class="readout-value" id="rd-readings">&mdash;</div>
+      </div>
+      <div>
+        <div class="readout-label">Transport</div>
+        <div class="readout-value" id="rd-transport">&mdash;</div>
+      </div>
+      <div>
+        <div class="readout-label">Un-modelled</div>
+        <div class="readout-value" id="rd-stale">&mdash;</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="rail">
+    <button class="btn btn-primary" id="btn-stream">Start stream</button>
+    <button class="btn" id="btn-build">Build models</button>
+    <button class="btn" id="btn-reset">Clear data</button>
+    <div class="rail-field">
+      <label for="speed">Rate</label>
+      <select id="speed">
+        <option value="1.0">1 reading / sec</option>
+        <option value="0.35" selected>3 readings / sec</option>
+        <option value="0.15">7 readings / sec</option>
+      </select>
+    </div>
+    <div class="rail-sep"></div>
+    <div class="lamp" id="lamp"><b></b><span id="lamp-text">Stream idle</span></div>
+  </div>
+
+  <!-- Hero: the decision the whole pipeline exists to produce -->
+  <section class="call idle" id="call">
+    <div class="call-tag">Standing recommendation</div>
+    <h1 class="call-line" id="call-line">Waiting for sensor data</h1>
+    <p class="call-note" id="call-note">
+      Start the stream to bring the fleet online, then build the models to score quality and price across every route.
+    </p>
+    <div class="call-stats">
+      <div>
+        <div class="stat-label">Fleet quality</div>
+        <div class="stat-value" id="stat-quality">&mdash;</div>
+      </div>
+      <div>
+        <div class="stat-label">Containers at risk</div>
+        <div class="stat-value" id="stat-risk">&mdash;</div>
+      </div>
+      <div>
+        <div class="stat-label">Recoverable margin</div>
+        <div class="stat-value" id="stat-margin">&mdash;</div>
+      </div>
+      <div>
+        <div class="stat-label">Readings modelled</div>
+        <div class="stat-value" id="stat-modelled">&mdash;</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="eyebrow">
+    <h2>Fleet</h2>
+    <p>Live telemetry per container. Select one to inspect its history.</p>
+  </div>
+  <div class="fleet" id="fleet">
+    <div class="empty"><b>No containers reporting</b>Start the stream to bring the fleet online.</div>
+  </div>
+
+  <div class="eyebrow">
+    <h2>Container history</h2>
+    <p>Quality decay against the temperature that caused it.</p>
+  </div>
+  <div class="detail">
+    <div class="detail-head">
+      <div class="detail-title">Unit <span id="detail-id">&mdash;</span></div>
+      <div class="legend">
+        <span><i style="background:var(--ink)"></i>Quality remaining</span>
+        <span><i style="background:var(--cold)"></i>Temperature</span>
+        <span><i style="background:#9FD5BE"></i>Ideal band 4&ndash;7 &deg;C</span>
+      </div>
+    </div>
+    <svg class="chart" id="chart-quality" viewBox="0 0 900 210" preserveAspectRatio="none" role="img" aria-label="Quality remaining over time"></svg>
+    <svg class="chart" id="chart-temp" viewBox="0 0 900 210" preserveAspectRatio="none" role="img" aria-label="Temperature over time"></svg>
+  </div>
+
+  <div class="eyebrow">
+    <h2>Reroute matrix</h2>
+    <p>Every container against every market, discounted by quality already lost.</p>
+  </div>
+  <div class="matrix-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Container</th>
+          <th>Quality</th>
+          <th>Market</th>
+          <th>Price / kg</th>
+          <th>Advantage</th>
+          <th>Net value / kg</th>
+          <th>Call</th>
+        </tr>
+      </thead>
+      <tbody id="matrix">
+        <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px">Build the models to score routes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eyebrow">
+    <h2>Pipeline console</h2>
+    <p>Ingestion, validation and model builds as they happen.</p>
+  </div>
+  <div class="console" id="console"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/atmosync.js') }}"></script>
+</body>
+</html>
